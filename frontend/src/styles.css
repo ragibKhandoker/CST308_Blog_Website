@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+/* Colours and fonts of the whole website. Change them here. */
+@theme {
+  --color-navy: #12233f;
+  --color-navy-soft: #20375c;
+  --color-paper: #fbf9f5;
+  --color-mist: #eceff0;
+  --color-line: #d9dcdc;
+  --color-ink: #1b2430;
+  --color-muted: #59636f;
+  --color-teal: #1c716f;
+  --color-teal-dark: #14534f;
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+}
+
+@layer base {
+  html { scroll-padding-top: 6.5rem; }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-weight: 500; letter-spacing: -0.012em; text-wrap: balance; }
+  a { color: var(--color-teal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid #4aa7a3; outline-offset: 3px; }
+  main:focus-visible { outline: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@layer components {
+  .section-title { font-family: var(--font-serif); font-size: clamp(1.9rem, 1.6rem + 1vw, 2.5rem); line-height: 1.12; color: var(--color-navy); }
+  .button { display: inline-block; border-radius: 4px; padding: 0.8rem 1.5rem; font-weight: 600; text-decoration: none; transition: background-color 0.15s; }
+
+  /* Long reading text */
+  .prose-text { font-family: var(--font-serif); font-size: 1.3125rem; line-height: 1.62; }
+  .prose-text section + section { margin-top: 3.5rem; }
+  .prose-text h2 { font-size: 2rem; line-height: 1.15; color: var(--color-navy); margin-bottom: 1rem; }
+  .prose-text h3 { font-size: 1.5rem; line-height: 1.25; margin: 2rem 0 0.6rem; }
+  .prose-text p + p, .prose-text ul + p, .prose-text ol + p { margin-top: 1.15rem; }
+  .prose-text ul:not(.not-prose, .not-prose *) { list-style: disc; padding-left: 1.4rem; }
+  .prose-text ol:not(.not-prose, .not-prose *) { list-style: decimal; padding-left: 1.7rem; }
+  .prose-text li:not(.not-prose *) { margin-block: 0.45rem; }
+  .prose-text blockquote { margin-block: 2.25rem; border-left: 3px solid var(--color-teal); padding-left: 1.75rem; font-size: 1.6rem; line-height: 1.4; color: var(--color-navy); }
+  .prose-text blockquote p + p { margin-top: 0.75rem; font-family: var(--font-sans); font-size: 1rem; color: var(--color-muted); }
+}
+
+@media print {
+  @page { margin: 2cm; }
+  body { background: #fff; font-size: 11pt; }
+  .prose-text { font-size: 12pt; }
+  .prose-text h2 { font-size: 16pt; break-after: avoid; }
+  blockquote, figure { break-inside: avoid; }
+}
