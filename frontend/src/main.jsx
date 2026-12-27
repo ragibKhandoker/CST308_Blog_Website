@@ -5,6 +5,7 @@ import '@fontsource-variable/schibsted-grotesk'
 import '@fontsource-variable/newsreader/opsz.css'
 import '@fontsource-variable/newsreader/opsz-italic.css'
 import './styles.css'
+import { openPreloader } from './lib/preloader.js'
 import Layout from './components/Layout.jsx'
 import AboutAuthor from './pages/AboutAuthor.jsx'
 import AboutResearch from './pages/AboutResearch.jsx'
@@ -35,3 +36,5 @@ createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </StrictMode>,
 )
+
+openPreloader()
