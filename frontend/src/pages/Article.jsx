@@ -40,10 +40,10 @@ function ArticleView({ article }) {
       <Seo title={article.title} description={article.description || site.description} />
       <article>
         <header className="wrap pt-10 lg:pt-14">
-          <Link to="/articles" className="inline-flex items-center gap-2 font-semibold no-underline hover:underline print:hidden">
+          <Link to="/articles" className="inline-flex min-h-11 items-center gap-2 font-semibold no-underline hover:underline print:hidden">
             <ArrowLeft aria-hidden="true" size={18} /> Back to Articles
           </Link>
-          <p className="mt-8 font-semibold text-teal-dark">{article.category}</p>
+          <p className="mt-6 font-semibold text-teal-dark">{article.category}</p>
           <h1 className="mt-3 max-w-5xl font-serif text-[clamp(2.2rem,1.5rem+2.8vw,4rem)] leading-[1.08] text-navy">{article.title}</h1>
           {(article.subtitle || dev) && (
             <p className={`mt-5 max-w-3xl text-xl ${article.subtitle ? '' : 'text-muted'}`}>{article.subtitle || `[Add a subtitle in ${article.file}]`}</p>

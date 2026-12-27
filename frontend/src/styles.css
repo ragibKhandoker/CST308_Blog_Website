@@ -50,6 +50,13 @@
   .prose-text li:not(.not-prose *) { margin-block: 0.45rem; }
   .prose-text blockquote { margin-block: 2.25rem; border-left: 3px solid var(--color-teal); padding-left: 1.75rem; font-size: 1.6rem; line-height: 1.4; color: var(--color-navy); }
   .prose-text blockquote p + p { margin-top: 0.75rem; font-family: var(--font-sans); font-size: 1rem; color: var(--color-muted); }
+
+  /* Phones */
+  @media (width < 40rem) {
+    .prose-text { font-size: 1.1875rem; }
+    .prose-text h2 { font-size: 1.75rem; }
+    .prose-text blockquote { padding-left: 1.1rem; font-size: 1.35rem; }
+  }
 }
 
 @media print {

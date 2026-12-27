@@ -47,14 +47,14 @@ export default function Articles() {
               className="w-full rounded border border-[#a9b1b8] bg-white py-3 pr-4 pl-12 text-lg placeholder:text-muted"
             />
           </label>
-          <div role="group" aria-label="Filter by theme" className="mt-5 flex flex-wrap gap-2">
+          <div role="group" aria-label="Filter by theme" className="mt-5 flex gap-2 max-sm:-mx-5 max-sm:overflow-x-auto max-sm:px-5 max-sm:py-1 sm:flex-wrap">
             {['', ...themes.map((t) => t.name)].map((name) => (
               <button
                 key={name}
                 type="button"
                 aria-pressed={theme === name}
                 onClick={() => update('theme', name)}
-                className={`rounded border px-3.5 py-1.5 text-[0.9375rem] font-medium transition-colors ${
+                className={`min-h-11 shrink-0 rounded border px-3.5 py-1.5 text-[0.9375rem] font-medium transition-colors ${
                   theme === name ? 'border-navy bg-navy text-white' : 'border-line bg-white hover:border-teal hover:text-teal'
                 }`}
               >
@@ -75,7 +75,7 @@ export default function Articles() {
             <button type="button" onClick={() => {
                 setQuery('')
                 setParams({}, { replace: true })
-              }} className="mt-3 font-semibold text-teal underline underline-offset-4">Clear search and filter</button>
+              }} className="mt-3 min-h-11 font-semibold text-teal underline underline-offset-4">Clear search and filter</button>
           </div>
         )}
       </div>

@@ -21,7 +21,7 @@ export default function Home() {
           <div className="py-14 lg:py-24">
             <h1 className="font-serif text-[clamp(2.1rem,1.4rem+2.5vw,3.5rem)] leading-[1.1]">{site.title}</h1>
             <p className="mt-6 max-w-xl text-lg text-[#c6d0de]">{subtitle}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-9 flex flex-wrap gap-3 max-sm:flex-col max-sm:text-center">
               <Link to="/about-the-research" className="button bg-white text-navy hover:bg-[#dfe7ee]">Explore Research</Link>
               <Link to="/articles" className="button border border-[#7488a3] text-white hover:bg-navy-soft">Read Articles</Link>
             </div>
@@ -66,7 +66,7 @@ export default function Home() {
         <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[17rem_1fr] xl:gap-x-24">
           <div>
             <h2 className="section-title">Research Overview</h2>
-            <Link to="/research-methodology" className="mt-6 inline-flex items-center gap-2 font-semibold">
+            <Link to="/research-methodology" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold">
               Research methodology <ArrowRight aria-hidden="true" size={18} />
             </Link>
           </div>
@@ -87,13 +87,13 @@ export default function Home() {
 
       <section className="wrap py-16 lg:py-24">
         <h2 className="section-title">Key Research Themes</h2>
-        <ul className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-3">
           {themes.map((theme) => (
             <li key={theme.name} className="group relative">
               <div className="overflow-hidden rounded-sm">
                 <Photo name={theme.image} decorative className="aspect-[4/3] transition-transform duration-500 motion-safe:group-hover:scale-[1.03]" />
               </div>
-              <h3 className="mt-4 font-serif text-2xl leading-tight">
+              <h3 className="mt-3 font-serif text-xl leading-tight sm:mt-4 sm:text-2xl">
                 <Link to={`/articles?theme=${encodeURIComponent(theme.name)}`} className="text-navy no-underline after:absolute after:inset-0 hover:text-teal-dark">
                   {theme.name}
                 </Link>

@@ -17,7 +17,7 @@ export default function ShareButtons({ title }) {
       setMessage('Copy the link from the address bar')
     }
   }
-  const style = 'inline-flex items-center gap-2 rounded border border-line bg-white px-3.5 py-2 text-[0.9375rem] font-medium text-ink no-underline transition-colors hover:border-teal hover:text-teal'
+  const style = 'inline-flex min-h-11 items-center gap-2 rounded border border-line bg-white px-3.5 py-2 text-[0.9375rem] font-medium text-ink no-underline transition-colors hover:border-teal hover:text-teal'
   return (
     <div className="flex flex-wrap items-center gap-2 font-sans print:hidden">
       <span className="mr-1 font-semibold">Share</span>

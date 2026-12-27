@@ -15,10 +15,10 @@ export default function Footer() {
           {author.name && <p className="mt-1">By {author.name}</p>}
         </div>
         <nav aria-label="Footer">
-          <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
+          <ul className="grid gap-x-8 sm:grid-cols-2 lg:gap-y-2">
             {[...navigation, { to: '/about-the-research#photo-credits', label: 'Photo Credits' }].map(({ to, label }) => (
               <li key={to}>
-                <Link to={to} className="text-white underline-offset-4 hover:underline">{label}</Link>
+                <Link to={to} className="text-white underline-offset-4 hover:underline max-lg:flex max-lg:min-h-11 max-lg:items-center">{label}</Link>
               </li>
             ))}
           </ul>

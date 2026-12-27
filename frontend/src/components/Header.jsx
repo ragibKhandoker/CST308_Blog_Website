@@ -18,13 +18,13 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper print:hidden">
-      <div className="wrap flex min-h-18 items-center justify-between gap-6">
-        <Link to="/" className="text-navy no-underline" aria-label="Religion and Society, home">
+      <div className="wrap flex min-h-18 items-center justify-between gap-4">
+        <Link to="/" className="flex min-h-11 items-center text-navy no-underline" aria-label="Religion and Society, home">
           <Brand />
         </Link>
         <button
           type="button"
-          className="-mr-2 rounded p-2 text-navy hover:bg-mist xl:hidden"
+          className="-mr-2.5 shrink-0 rounded p-2.5 text-navy hover:bg-mist xl:hidden"
           aria-expanded={open}
           aria-controls="main-navigation"
           aria-label={open ? 'Close menu' : 'Open menu'}
