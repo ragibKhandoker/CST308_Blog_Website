@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom'
 import Photo from './Photo.jsx'
 
 // wide: photo beside the text, used on the Articles page.
-export default function ArticleCard({ article, wide = false, heading: Heading = 'h3' }) {
+// photo: the shape of the photo.
+export default function ArticleCard({ article, wide = false, photo = wide ? 'aspect-[3/2]' : 'aspect-[16/10]', heading: Heading = 'h3' }) {
   return (
     <article className={`group relative ${wide ? 'grid items-center gap-x-12 gap-y-6 md:grid-cols-2' : ''}`}>
-      <div className="overflow-hidden rounded-sm">
-        <Photo name={article.cover} decorative className={`transition-transform duration-500 motion-safe:group-hover:scale-[1.03] ${wide ? 'aspect-[3/2]' : 'aspect-[16/10]'}`} />
+      <div className="window window-hover reveal">
+        <Photo name={article.cover} decorative className={`transition-transform duration-500 motion-safe:group-hover:scale-[1.03] ${photo}`} />
       </div>
       <div className={wide ? '' : 'pt-6'}>
         <p className="text-[0.9375rem] text-muted">{article.category}, {article.readingTime.toLowerCase()}</p>

@@ -7,7 +7,11 @@ import { navigation } from './navigation.js'
 export default function Footer() {
   return (
     <footer className="bg-navy text-[#c6d0de] print:hidden">
-      <div className="wrap grid gap-10 py-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+      <div className="wrap pt-14 lg:pt-20">
+        <p className="max-w-4xl font-serif text-[clamp(1.5rem,1.2rem+1.4vw,2.4rem)] leading-tight text-balance text-white">{site.title}</p>
+        <div className="mt-10 border-t border-[#2f4668] lg:mt-14" />
+      </div>
+      <div className="wrap grid gap-10 pt-10 pb-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
         <div>
           <p className="text-white"><Brand /></p>
           <p className="mt-4 max-w-md">{site.courseCode}: {site.courseName}</p>

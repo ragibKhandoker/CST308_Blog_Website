@@ -20,11 +20,12 @@ export const overview = [
 
 // Key research themes. "image" is a file name in public/images without .jpg.
 // "description" is optional: write one short sentence of your own.
+// "tall: true" gives the photo a tall frame on large screens. Keep it on exactly two themes.
 export const themes = [
   { name: 'Digital Religion', image: 'theme-digital-religion', description: '' },
   { name: 'Religious Tolerance', image: 'theme-religious-tolerance', description: '' },
   { name: 'Religious Misinformation', image: 'theme-religious-misinformation', description: '' },
   { name: 'Interfaith Relationships', image: 'theme-interfaith-relationships', description: '' },
-  { name: 'Religious Freedom', image: 'theme-religious-freedom', description: '' },
-  { name: 'Religious Coexistence in Bangladesh', image: 'theme-religious-coexistence', description: '' },
+  { name: 'Religious Freedom', tall: true, image: 'theme-religious-freedom', description: '' },
+  { name: 'Religious Coexistence in Bangladesh', tall: true, image: 'theme-religious-coexistence', description: '' },
 ]

@@ -1,9 +1,10 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import ArticleCard from '../components/ArticleCard.jsx'
 import LongPage from '../components/LongPage.jsx'
 import Photo from '../components/Photo.jsx'
+import ReadingProgress from '../components/ReadingProgress.jsx'
 import Reference, { sortReferences } from '../components/Reference.jsx'
 import Seo from '../components/Seo.jsx'
 import ShareButtons from '../components/ShareButtons.jsx'
@@ -26,6 +27,7 @@ export default function Article() {
 
 function ArticleView({ article }) {
   const [drafts, setDrafts] = useState({})
+  const page = useRef(null)
   const index = articles.indexOf(article)
   const previous = articles[index - 1]
   const next = articles[index + 1]
@@ -38,28 +40,31 @@ function ArticleView({ article }) {
   return (
     <>
       <Seo title={article.title} description={article.description || site.description} />
-      <article>
-        <header className="wrap pt-10 lg:pt-14">
-          <Link to="/articles" className="inline-flex min-h-11 items-center gap-2 font-semibold no-underline hover:underline print:hidden">
+      <ReadingProgress target={page} />
+      <article ref={page}>
+        <header className="bg-navy text-white print:bg-white print:text-ink">
+          <div className="wrap pt-8 pb-36 sm:pb-48 lg:pt-12 lg:pb-64 print:pb-6">
+          <Link to="/articles" className="inline-flex min-h-11 items-center gap-2 font-semibold text-white no-underline hover:underline print:hidden">
             <ArrowLeft aria-hidden="true" size={18} /> Back to Articles
           </Link>
-          <p className="mt-6 font-semibold text-teal-dark">{article.category}</p>
-          <h1 className="mt-3 max-w-5xl font-serif text-[clamp(2.2rem,1.5rem+2.8vw,4rem)] leading-[1.08] text-navy">{article.title}</h1>
+          <p className="mt-8 font-semibold text-[#8fd0cb] print:text-teal-dark">{article.category}</p>
+          <h1 className="mt-3 max-w-5xl font-serif text-[clamp(2.2rem,1.4rem+3.2vw,4.5rem)] leading-[1.06]">{article.title}</h1>
           {(article.subtitle || dev) && (
-            <p className={`mt-5 max-w-3xl text-xl ${article.subtitle ? '' : 'text-muted'}`}>{article.subtitle || `[Add a subtitle in ${article.file}]`}</p>
+            <p className={`mt-5 max-w-3xl text-xl ${article.subtitle ? 'text-[#dfe6ee] print:text-ink' : 'text-[#c6d0de]'}`}>{article.subtitle || `[Add a subtitle in ${article.file}]`}</p>
           )}
-          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-muted">
+          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-[#c6d0de] print:text-muted">
             {(author.name || dev) && <span>{author.name ? `By ${author.name}` : '[Your name, in author.js]'}</span>}
             {(article.date || dev) && <span>{article.date || '[Publication date]'}</span>}
             <span>{article.readingTime}</span>
           </p>
-          <figure className="mt-9">
-            <Photo name={article.cover} priority className="aspect-[4/3] rounded-sm sm:aspect-[21/9]" />
+          </div>
+        </header>
+        <figure className="wrap relative -mt-28 sm:-mt-36 lg:-mt-52 print:mt-0">
+            <div className="window"><Photo name={article.cover} priority className="aspect-[4/3] sm:aspect-[21/9]" /></div>
             {cover && (
               <figcaption className="mt-3 text-[0.9375rem] text-muted">{cover.alt}. Photo: <a href={cover.link}>{cover.credit}</a></figcaption>
             )}
-          </figure>
-        </header>
+        </figure>
 
         <LongPage
           file={article.file}

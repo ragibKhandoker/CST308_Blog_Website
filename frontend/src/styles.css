@@ -39,6 +39,16 @@
   .section-title { font-family: var(--font-serif); font-size: clamp(1.9rem, 1.6rem + 1vw, 2.5rem); line-height: 1.12; color: var(--color-navy); }
   .button { display: inline-block; border-radius: 4px; padding: 0.8rem 1.5rem; font-weight: 600; text-decoration: none; transition: background-color 0.15s; }
 
+  /* The "window": a thin rectangle inside a photo, the same shape as the opening animation */
+  .window { position: relative; overflow: hidden; }
+  .window::after { content: ''; position: absolute; inset: clamp(0.75rem, 1.6vw, 1.5rem); border: 1px solid rgb(255 255 255 / 0.7); pointer-events: none; }
+  .window-hover::after { opacity: 0; transform: scale(1.04); transition: opacity 0.35s, transform 0.35s; }
+  .group.window-hover:hover::after, .group.window-hover:focus-within::after,
+  .group:hover .window-hover::after, .group:focus-within .window-hover::after { opacity: 1; transform: none; }
+
+  /* Larger first paragraph */
+  .lead > p:first-child { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.7rem); line-height: 1.45; color: var(--color-navy); }
+
   /* Long reading text */
   .prose-text { font-family: var(--font-serif); font-size: 1.3125rem; line-height: 1.62; }
   .prose-text section + section { margin-top: 3.5rem; }
@@ -59,7 +69,17 @@
   }
 }
 
+/* Photos open from a smaller rectangle as you scroll to them */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+@keyframes reveal { from { clip-path: inset(14% 10%); } to { clip-path: inset(0); } }
+
 @media print {
+  .window::after { display: none; }
+  .reveal { animation: none; }
   @page { margin: 2cm; }
   body { background: #fff; font-size: 11pt; }
   .prose-text { font-size: 12pt; }
