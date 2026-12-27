@@ -62,6 +62,14 @@ The finished website is in the `dist` folder. `npm run preview` shows it exactly
 - Open the link in a private window and on a phone.
 - In `index.html`, change the `og:image` address to the full one, for example `https://your-site.netlify.app/images/hero.jpg`, then publish again. Facebook and WhatsApp need the full address to show the photo.
 
+## Update the public website
+
+```
+npm run live
+```
+
+This checks the build, commits every change and pushes to GitHub. Vercel then updates the website. Add your own message with `npm run live "Finish Article 1"`. If the code has an error, nothing is published.
+
 ## Folders
 
 ```

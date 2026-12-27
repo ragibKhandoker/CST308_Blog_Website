@@ -122,10 +122,7 @@ The short project description is in `author-description.md`. The course, instruc
 
 1. Run `npm run dev` and read every page once.
 2. Open **Assignment check** at the bottom left. It shows what is still missing.
-3. Press Ctrl + C, then run `npm run build`.
-4. Publish again:
-   - **GitHub with Vercel or Netlify:** commit and push. The website updates by itself.
-   - **Netlify Drop:** open your site on Netlify, go to **Deploys**, and drag the new `dist` folder there.
-5. Open the public link in a private browser window and check it.
+3. Open a second terminal in the `frontend` folder and run `npm run live`. The public website updates in about a minute.
+4. Open the public link in a private browser window and check it.
 
 First-time deployment is explained in `README.md`.
