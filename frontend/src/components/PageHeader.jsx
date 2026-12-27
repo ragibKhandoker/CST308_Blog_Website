@@ -10,7 +10,7 @@ export default function PageHeader({ title, image, children }) {
           {children && <div className="mt-5 max-w-xl text-lg text-[#c6d0de]">{children}</div>}
         </div>
       </div>
-      <div className="window h-60 sm:h-72 md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-1/2 print:hidden">
+      <div className="relative overflow-hidden h-60 sm:h-72 md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-1/2 print:hidden">
         <Photo name={image} decorative priority className="h-full" />
       </div>
     </header>

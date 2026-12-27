@@ -38,7 +38,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="window h-80 sm:h-112 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[44%]">
+        <div className="relative overflow-hidden h-80 sm:h-112 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[44%]">
           <Photo name="hero" priority className="h-full" />
         </div>
       </section>
@@ -118,7 +118,7 @@ export default function Home() {
           {themes.map((theme) => (
             <li
               key={theme.name}
-              className={`group window window-hover reveal isolate bg-navy max-lg:aspect-[4/5] sm:max-lg:aspect-[4/3] ${theme.tall ? `lg:row-span-2 lg:row-start-1 ${tallPlace[tallThemes.indexOf(theme)] ?? ''}` : ''}`}
+              className={`group relative overflow-hidden reveal isolate bg-navy max-lg:aspect-[4/5] sm:max-lg:aspect-[4/3] ${theme.tall ? `lg:row-span-2 lg:row-start-1 ${tallPlace[tallThemes.indexOf(theme)] ?? ''}` : ''}`}
             >
               <Photo name={theme.image} decorative className="absolute inset-0 h-full transition-transform duration-700 motion-safe:group-hover:scale-[1.04]" />
               <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy via-navy/75 to-transparent px-4 pt-20 pb-4 sm:px-7 sm:pb-7">

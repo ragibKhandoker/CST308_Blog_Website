@@ -1,6 +1,6 @@
-// Opens the loading screen in index.html when the page is ready.
+// Decides when the opening animation in index.html ends and the website appears.
 // To remove the animation, delete the "preloader" parts of index.html and the import in main.jsx.
-const LONGEST_WAIT = 3500 // milliseconds: never keep a visitor on a slow connection longer than this
+const LONGEST_WAIT = 3000 // milliseconds: never keep a visitor on a slow connection longer than this
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms))
 
@@ -15,14 +15,15 @@ export async function openPreloader() {
   await Promise.race([font, wait(800)])
   screen.classList.add('named')
 
-  // Wait until the rectangle is drawn and the first photo can be shown.
-  const drawn = Promise.all(screen.querySelector('svg').getAnimations({ subtree: true }).map((animation) => animation.finished.catch(() => {})))
+  // Wait until the 4D cube is built and the first photo can be shown.
   const photo = document.querySelector('main img')?.decode().catch(() => {})
-  await Promise.race([Promise.all([drawn, photo, wait(900)]), tooLong])
+  await Promise.race([Promise.all([window.opening.built, photo]), tooLong])
 
-  screen.classList.remove('named') // the name fades out first
-  await wait(220)
+  screen.classList.remove('named')
   screen.classList.add('open')
-  await wait(950)
+  document.documentElement.classList.add('opening')
+  window.opening.open()
+  await wait(1200)
   screen.remove()
+  document.documentElement.classList.remove('opening')
 }

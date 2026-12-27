@@ -60,7 +60,7 @@ function ArticleView({ article }) {
           </div>
         </header>
         <figure className="wrap relative -mt-28 sm:-mt-36 lg:-mt-52 print:mt-0">
-            <div className="window"><Photo name={article.cover} priority className="aspect-[4/3] sm:aspect-[21/9]" /></div>
+            <div className="relative overflow-hidden"><Photo name={article.cover} priority className="aspect-[4/3] sm:aspect-[21/9]" /></div>
             {cover && (
               <figcaption className="mt-3 text-[0.9375rem] text-muted">{cover.alt}. Photo: <a href={cover.link}>{cover.credit}</a></figcaption>
             )}

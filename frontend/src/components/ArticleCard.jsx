@@ -7,7 +7,7 @@ import Photo from './Photo.jsx'
 export default function ArticleCard({ article, wide = false, photo = wide ? 'aspect-[3/2]' : 'aspect-[16/10]', heading: Heading = 'h3' }) {
   return (
     <article className={`group relative ${wide ? 'grid items-center gap-x-12 gap-y-6 md:grid-cols-2' : ''}`}>
-      <div className="window window-hover reveal">
+      <div className="relative overflow-hidden reveal">
         <Photo name={article.cover} decorative className={`transition-transform duration-500 motion-safe:group-hover:scale-[1.03] ${photo}`} />
       </div>
       <div className={wide ? '' : 'pt-6'}>
