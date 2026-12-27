@@ -16,7 +16,7 @@ export async function openPreloader() {
   screen.classList.add('named')
 
   // Wait until the rectangle is drawn and the first photo can be shown.
-  const drawn = Promise.all(screen.getAnimations({ subtree: true }).map((animation) => animation.finished.catch(() => {})))
+  const drawn = Promise.all(screen.querySelector('svg').getAnimations({ subtree: true }).map((animation) => animation.finished.catch(() => {})))
   const photo = document.querySelector('main img')?.decode().catch(() => {})
   await Promise.race([Promise.all([drawn, photo, wait(900)]), tooLong])
 

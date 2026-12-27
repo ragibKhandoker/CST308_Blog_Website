@@ -15,7 +15,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!-- PRELOADER: a rectangle is drawn around the name, then opens like a window. See src/lib/preloader.js -->
     <style>
-      #preloader { position: fixed; inset: 0; z-index: 100; --w: min(21rem, 80vw); --h: 7.5rem; --ease: 0.9s cubic-bezier(0.76, 0, 0.18, 1); }
+      #preloader { position: fixed; inset: 0; z-index: 100; animation: give-up 0s 12s forwards; --w: min(21rem, 80vw); --h: 7.5rem; --ease: 0.9s cubic-bezier(0.76, 0, 0.18, 1); }
       #preloader .cover { position: absolute; inset: 0; background: #12233f; }
       #preloader .frame { position: absolute; top: 50%; left: 50%; width: var(--w); height: var(--h); transform: translate(-50%, -50%); display: grid; place-items: center; }
       #preloader svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -26,6 +26,7 @@
       #preloader.open { pointer-events: none; }
       #preloader.open .cover { animation: open-window var(--ease) forwards; }
       #preloader.open .frame { width: 100vw; height: 100vh; transition: width var(--ease), height var(--ease); }
+      @keyframes give-up { to { visibility: hidden; } }
       @keyframes draw-frame { to { stroke-dashoffset: 0; } }
       @keyframes open-window {
         from { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(50% - var(--w) / 2) calc(50% - var(--h) / 2), calc(50% + var(--w) / 2) calc(50% - var(--h) / 2), calc(50% + var(--w) / 2) calc(50% + var(--h) / 2), calc(50% - var(--w) / 2) calc(50% + var(--h) / 2), calc(50% - var(--w) / 2) calc(50% - var(--h) / 2)); }
@@ -34,6 +35,16 @@
       @media print { #preloader { display: none; } }
       @media (prefers-reduced-motion: reduce) { #preloader { display: none; } }
     </style>
+    <script>
+      // If a file fails to load, for example while a new version is being published, try once more.
+      addEventListener('error', (event) => {
+        if (event.target.tagName !== 'SCRIPT') return
+        const last = Number(sessionStorage.getItem('reloaded') || 0)
+        if (Date.now() - last < 30000) return document.getElementById('preloader')?.remove()
+        sessionStorage.setItem('reloaded', Date.now())
+        setTimeout(() => location.reload(), 1500)
+      }, true)
+    </script>
     <noscript><style>#preloader { display: none; }</style></noscript>
   </head>
   <body>
