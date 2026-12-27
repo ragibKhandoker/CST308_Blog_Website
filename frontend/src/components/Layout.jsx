@@ -4,6 +4,7 @@ import AssignmentCheck from './AssignmentCheck.jsx'
 import BackToTop from './BackToTop.jsx'
 import Footer from './Footer.jsx'
 import Header from './Header.jsx'
+import SnakeCursor from './SnakeCursor.jsx'
 
 export default function Layout() {
   const { pathname, hash } = useLocation()
@@ -24,6 +25,7 @@ export default function Layout() {
       </main>
       <Footer />
       <BackToTop />
+      <SnakeCursor />
       {import.meta.env.DEV && <AssignmentCheck />}
     </div>
   )
